@@ -73,7 +73,7 @@ const daftarMenu = () => {
     const index = menus[i];
     const item = listMenu[index];
     console.log(
-      `${index} ${item.nama}  Rp${item.harga.toLocaleString("id-ID")}`,
+      ` ${index} ${item.nama}   Rp${item.harga.toLocaleString("id-ID")} `,
     );
   }
   console.log("=============================\n");
@@ -149,7 +149,7 @@ const checkKeranjang = () => {
   console.log("=============================");
 
   //jika ingin checkout tampilkan riwayat pesanan
-  rl.question("Apakah anda ingin checkout pesanan ? ", (opsi) => {
+  rl.question("Apakah anda ingin checkout pesanan ? (Ya/Tidak)", (opsi) => {
     const pilihan = opsi.trim().toLocaleLowerCase();
 
     if (pilihan == "ya" || pilihan == "y") {
@@ -163,6 +163,8 @@ const checkKeranjang = () => {
       //buat cart jadi kosong lagi
       cart.length = 0;
       console.log("Pesanan anda berhasil ditambahkan ke riwayat transaksi");
+    } else {
+      handleMenu();
     }
 
     rl.question("Tekan Enter utk kembali ke Menu utama ", () => {
