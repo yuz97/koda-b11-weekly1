@@ -4,6 +4,14 @@ const rl = readline.createInterface({
   output: process.stdout,
 });
 
+const tanya = (pertanyaan) =>
+  new Promise((resolve, reject) => {
+    if (!true) {
+      rl.once("close", reject("input tidak valid"));
+    }
+    rl.question(pertanyaan, resolve);
+  });
+
 // Pilihan Menu
 const option = {
   1: "Pilih Menu",
@@ -11,147 +19,6 @@ const option = {
   3: "Riwayat Transaksi",
   4: "Keluar",
 };
-
-//tampilan awal
-const displayMenu = () => {
-  console.log("|===================================|");
-  console.log("|☕️ SELAMAT DATANG DI JANJI JIWA ☕️ |");
-  console.log("|===================================|");
-  console.log("|            MENU UTAMA             |");
-  console.log("|===================================|");
-
-  let menus = Object.keys(option);
-  for (let i = 0; i < menus.length; i++) {
-    const menu = menus[i];
-    console.log(`| ${menu} ${option[menu].padEnd(32)}|`);
-  }
-  console.log("|===================================|\n");
-  rl.question("Silahkan pilih menu ", (val) => {
-    const pilihan = parseInt(val.trim());
-    // if (pilihan === 1) {
-    //   displayCategoryMenu();
-    // } else if (pilihan === 2) {
-    //   checkKeranjang();
-    // } else if (pilihan === 3) {
-    //   riwayatPesanan();
-    // } else if (pilihan === 4) {
-    //   closeMenu();
-    // } else {
-    //   console.log("Pilihan anda tidak valid");
-    //   rl.question("Tekan Enter utk kembali ke Menu utama ", () => {
-    //     console.clear();
-    //     displayMenu();
-    //   });
-    // }
-
-    switch (pilihan) {
-      case 1:
-        displayCategoryMenu();
-        break;
-      case 2:
-        checkKeranjang();
-        break;
-      case 3:
-        riwayatPesanan();
-        break;
-      case 4:
-        closeMenu();
-        break;
-
-      default:
-        console.log("Pilihan anda tidak valid");
-        rl.question("Tekan Enter utk kembali ke Menu utama ", () => {
-          console.clear();
-          displayMenu();
-        });
-    }
-  });
-};
-
-//tutup menu
-const closeMenu = () => {
-  console.clear();
-  console.log("Terima kasih sudah berkunjung!");
-  rl.close();
-  process.exit(0);
-};
-
-function displayCategoryMenu() {
-  console.clear();
-  const categoryMenu = {
-    1: "Coffee",
-    2: "Non coffee",
-    3: "Tea based",
-    4: "Toast",
-    5: "Holiday series",
-    6: "Combo Hemat",
-  };
-
-  const categoryKey = {
-    1: "coffe",
-    2: "nonCoffe",
-    3: "teaBased",
-    4: "toast",
-    5: "holidaySeries",
-    6: "comboHemat",
-  };
-
-  const category = Object.entries(categoryMenu);
-  console.log("|=================================|");
-  console.log("|          KATEGORI MENU          |");
-  console.log("|=================================|");
-  for (let i = 0; i < category.length; i++) {
-    const [key, val] = category[i];
-    console.log(`|${key}. ${val.padEnd(30)}|`);
-  }
-  console.log("|=================================|");
-  console.log("Tekan Enter utk kembali");
-
-  rl.question("Pilih kategori ", (value) => {
-    const input = value.trim();
-
-    if (input == "") {
-      console.clear();
-      displayMenu();
-    } else if (categoryKey[input]) {
-      daftarMenu(categoryKey[input]);
-    } else {
-      console.log("Kategori tidak ada");
-      rl.question("Tekan Enter utk kembali ", () => {
-        displayCategoryMenu();
-      });
-    }
-  });
-}
-
-// daftar makanan dan minuman
-// const listMenu = {
-//   1: { nama: "Americano", harga: 20000 },
-//   2: { nama: "Signature Kopi Susu", harga: 24000 },
-//   3: { nama: "Latte", harga: 23000 },
-//   4: { nama: "Caramel Latte", harga: 28000 },
-//   5: { nama: "Mocha", harga: 9000 },
-//   6: { nama: "Hazelnut Latte", harga: 28000 },
-//   7: { nama: "Vanilla Latte", harga: 28000 },
-//   8: { nama: "Combo Jiwa Toast", harga: 37000 },
-//   9: { nama: "Combo Asik Berdua", harga: 74000 },
-//   10: { nama: "Tiga Toast lebih hemat", harga: 57000 },
-//   11: { nama: "Milo Macchiato", harga: 30000 },
-//   12: { nama: "Classic Chocolate", harga: 25000 },
-//   13: { nama: "Royale Milo", harga: 30000 },
-//   14: { nama: "Thai Milk Tea", harga: 28000 },
-//   15: { nama: "Spicy Bulgogi", harga: 37000 },
-//   16: { nama: "Beef Truffle Mayo", harga: 37000 },
-//   17: { nama: "Smoke Beef n Cheese", harga: 37000 },
-//   18: { nama: "Egg n Cheese", harga: 30000 },
-//   19: { nama: "Plain Toast", harga: 19000 },
-//   20: { nama: "Crunchy Choco", harga: 37000 },
-//   21: { nama: "Creamy Egg Truffle", harga: 36000 },
-//   22: { nama: "Beef Teriyaki - Lite toast", harga: 25000 },
-//   23: { nama: "Black Pepper Beef - Lite Toast", harga: 25000 },
-//   24: { nama: "Earl Grey Milk Tea", harga: 28000 },
-//   25: { nama: "Earl Grey Tea", harga: 28000 },
-// };
 
 const listMenu = {
   coffe: [
@@ -211,102 +78,131 @@ const listMenu = {
   ],
 };
 
-const daftarMenu = (kategori) => {
-  console.clear();
-  console.log("|========================================================|");
-  const semuaMenu = [];
-
-  console.log(
-    `|                         ${kategori.toUpperCase().padEnd(30)} |`,
-  );
-
-  console.log("|========================================================|");
-  const namaCategory = listMenu[kategori]; //ambil data dalam array category (nama,harga)
-
-  namaCategory.forEach((item, index) => {
-    console.log(
-      `| ${index + 1}. ${item.nama.padEnd(32)}  Rp${item.harga.toLocaleString("id-ID").padEnd(16)}| `,
-    );
-    semuaMenu.push({ nama: item.nama, harga: item.harga });
-  });
-  console.log("|========================================================|");
-
-  rl.question("Pilih Menu  ", (value) => {
-    const item = semuaMenu[parseInt(value.trim()) - 1];
-
-    if (item) {
-      console.log(item.nama);
-      rl.question("Pilih Quantity ", (value) => {
-        let quantity = parseInt(value.trim());
-        if (isNaN(quantity) || quantity <= 0) {
-          console.log("jumlah item tidak sesuai,masukkan minimal 1");
-        } else {
-          const res = cart.push({
-            nama: item.nama,
-            harga: item.harga,
-            // quantity:quantity,
-            quantity,
-          });
-
-          console.log("pesanan berhasil ditambahkan ke keranjang");
-        }
-        tanyaPesanan(kategori);
-      });
-    } else {
-      console.log("pilihan anda tidak ada dalam menu");
-      tanyaPesanan(kategori);
-    }
-  });
-};
-// const daftarMenu = () => {
-//   console.clear();
-//   console.log("|===========================================================|");
-//   let menus = Object.keys(listMenu);
-//   for (let i = 0; i < menus.length; i++) {
-//     const index = menus[i];
-//     const item = listMenu[index];
-//     console.log(
-//       `| ${index} ${item.nama.padEnd(30)} | Rp${item.harga.toLocaleString("id-ID").padEnd(20)} |`,
-//     );
-//   }
-//   console.log("|===========================================================|");
-
-//   rl.question("Pilih Menu  ", (value) => {
-//     const item = listMenu[value.trim()];
-
-//     if (item) {
-//       console.log(item.nama);
-//       rl.question("Pilih Quantity ", (value) => {
-//         let quantity = parseInt(value.trim());
-//         if (isNaN(quantity) || quantity <= 0) {
-//           console.log("jumlah item tidak sesuai,masukkan minimal 1");
-//         } else {
-//           const res = cart.push({
-//             nama: item.nama,
-//             harga: item.harga,
-//             // quantity:quantity,
-//             quantity,
-//           });
-
-//           console.log("pesanan berhasil ditambahkan ke keranjang");
-//         }
-//         tanyaPesanan();
-//       });
-//     } else {
-//       console.log("pilihan anda tidak ada dalam menu");
-//       tanyaPesanan();
-//     }
-//   });
-// };
-
 //keranjang
 const cart = [];
 
 //history
-let history = [];
+const history = [];
+
+//tutup menu
+const closeMenu = () => {
+  console.clear();
+  console.log("Terima kasih sudah berkunjung!");
+  rl.close();
+  process.exit(0);
+};
+
+const tanyaPesanan = async () => {
+  while (true) {
+    const value = await tanya(
+      "apakah anda ingin pilih menu lain ? (Ya/Tidak) ",
+    );
+    const pilihan = value.trim().toLowerCase();
+
+    switch (pilihan) {
+      case "ya":
+      case "y":
+        return true;
+      case "tidak":
+      case "t":
+        return false;
+      default:
+        console.log("Pilihan tidak ditemukan");
+    }
+  }
+};
+
+// daftar menu per kategori
+const daftarMenu = async (kategori) => {
+  console.clear();
+  console.log("|========================================================|");
+  console.log(
+    `|                         ${kategori.toUpperCase().padEnd(30)} |`,
+  );
+  console.log("|========================================================|");
+
+  const semuaMenu = listMenu[kategori];
+
+  semuaMenu.forEach((item, index) => {
+    console.log(
+      `| ${index + 1}. ${item.nama.padEnd(32)}  Rp${item.harga.toLocaleString("id-ID").padEnd(16)}| `,
+    );
+  });
+  console.log("|========================================================|");
+
+  const pilihMenu = await tanya("Pilih Menu  ");
+  const item = semuaMenu[parseInt(pilihMenu.trim()) - 1];
+
+  if (item) {
+    console.log(item.nama);
+    const pilihQty = await tanya("Pilih Quantity ");
+    const quantity = parseInt(pilihQty.trim());
+
+    if (isNaN(quantity) || quantity <= 0) {
+      console.log("jumlah item tidak sesuai,masukkan minimal 1");
+    } else {
+      cart.push({
+        nama: item.nama,
+        harga: item.harga,
+        quantity,
+      });
+      console.log("pesanan berhasil ditambahkan ke keranjang");
+    }
+  } else {
+    console.log("pilihan anda tidak ada dalam menu");
+  }
+
+  return await tanyaPesanan();
+};
+
+const displayCategoryMenu = async () => {
+  const categoryMenu = {
+    1: "Coffee",
+    2: "Non coffee",
+    3: "Tea based",
+    4: "Toast",
+    5: "Holiday series",
+    6: "Combo Hemat",
+  };
+
+  const categoryKey = {
+    1: "coffe",
+    2: "nonCoffe",
+    3: "teaBased",
+    4: "toast",
+    5: "holidaySeries",
+    6: "comboHemat",
+  };
+
+  while (true) {
+    console.clear();
+    console.log("|=================================|");
+    console.log("|          KATEGORI MENU          |");
+    console.log("|=================================|");
+    for (const [key, val] of Object.entries(categoryMenu)) {
+      console.log(`|${key}. ${val.padEnd(30)}|`);
+    }
+    console.log("|=================================|");
+    console.log("Tekan Enter utk kembali");
+
+    const input = (await tanya("Pilih kategori ")).trim();
+
+    if (input === "") {
+      return; // kembali ke menu utama
+    }
+
+    if (categoryKey[input]) {
+      const lanjut = await daftarMenu(categoryKey[input]);
+      if (!lanjut) return;
+    } else {
+      console.log("Kategori tidak ada");
+      await tanya("Tekan Enter utk kembali ");
+    }
+  }
+};
 
 //cek keranjang
-const checkKeranjang = () => {
+const checkKeranjang = async () => {
   console.clear();
   console.log("|=================================================|");
   console.log("|" + "          KERANJANG".padEnd(49) + "|");
@@ -315,11 +211,7 @@ const checkKeranjang = () => {
   if (cart.length === 0) {
     console.log("|" + " Keranjang anda masih kosong".padEnd(49) + "|");
     console.log("|=================================================|");
-
-    rl.question("Tekan Enter utk kembali ke Menu utama \n", () => {
-      console.clear();
-      displayMenu();
-    });
+    await tanya("Tekan Enter utk kembali ke Menu utama \n");
     return;
   }
 
@@ -329,8 +221,8 @@ const checkKeranjang = () => {
   for (let i = 0; i < cart.length; i++) {
     const item = cart[i];
     const subTotal = item.harga * item.quantity;
-    totalItem = totalItem + item.quantity;
-    totalHarga = totalHarga + subTotal;
+    totalItem += item.quantity;
+    totalHarga += subTotal;
 
     console.log(
       "|" +
@@ -349,32 +241,27 @@ const checkKeranjang = () => {
   );
   console.log("|=================================================|");
 
-  //jika ingin checkout tampilkan riwayat pesanan
-  rl.question("Apakah anda ingin checkout pesanan ? (Ya/Tidak) ", (opsi) => {
-    const pilihan = opsi.trim().toLowerCase();
+  const opsi = await tanya("Apakah anda ingin checkout pesanan ? (Ya/Tidak) ");
+  const pilihan = opsi.trim().toLowerCase();
 
-    //jika checkout tambahkan tanggal transaksi
-    if (pilihan === "ya" || pilihan === "y") {
-      history.push({
-        tanggal: new Date().toLocaleString("id-ID"),
-        items: [...cart],
-        totalHarga,
-      });
-
-      //buat cart jadi kosong lagi
-      cart.length = 0;
-      console.log("Pesanan anda berhasil ditambahkan ke riwayat transaksi");
-    }
-
-    rl.question("Tekan Enter utk kembali ke Menu utama ", () => {
-      console.clear();
-      displayMenu();
+  //jika checkout tambahkan tanggal transaksi
+  if (pilihan === "ya" || pilihan === "y") {
+    history.push({
+      tanggal: new Date().toLocaleString("id-ID"),
+      items: [...cart],
+      totalHarga,
     });
-  });
+
+    //buat cart jadi kosong lagi
+    cart.length = 0;
+    console.log("Pesanan anda berhasil ditambahkan ke riwayat transaksi");
+  }
+
+  await tanya("Tekan Enter utk kembali ke Menu utama ");
 };
 
 // cek riwayat transaksi
-const riwayatPesanan = () => {
+const riwayatPesanan = async () => {
   console.clear();
 
   console.log("|=======================================|");
@@ -386,18 +273,7 @@ const riwayatPesanan = () => {
       "|" + " Anda belum memiliki riwayat transaksi".padEnd(39) + "|",
     );
     console.log("|=======================================|\n");
-    rl.question("Tekan Enter utk kembali ", (val) => {
-      const input = val.trim();
-      if (input === "") {
-        console.clear();
-        handleMenu();
-      } else {
-        console.log("Menu tidak ditemukan");
-        rl.question("Tekan Enter utk kembali ", () => {
-          displayCategoryMenu();
-        });
-      }
-    });
+    await tanya("Tekan Enter utk kembali ");
     return;
   }
 
@@ -415,7 +291,7 @@ const riwayatPesanan = () => {
     );
 
     for (let j = 0; j < historyTransaction.items.length; j++) {
-      const item = historyTransaction.items[j]; //looping item dari history[]
+      const item = historyTransaction.items[j];
       const subTotal = item.harga * item.quantity;
 
       console.log(
@@ -438,53 +314,54 @@ const riwayatPesanan = () => {
     console.log("|=======================================|\n");
   }
 
-  rl.question("Tekan Enter utk kembali ke Menu utama \n", () => {
-    console.clear();
-    handleMenu();
-  });
+  await tanya("Tekan Enter utk kembali ke Menu utama \n");
 };
 
-//tanya pesanan
-const tanyaPesanan = (kategori) => {
-  rl.question("apakah anda ingin pilih menu lain ? (Ya/Tidak) ", (value) => {
-    const pilihan = value.trim().toLocaleLowerCase();
+//tampilan awal (loop utama)
+const displayMenu = async () => {
+  while (true) {
+    console.clear();
+    console.log("|===================================|");
+    console.log("|☕️ SELAMAT DATANG DI JANJI JIWA ☕️ |");
+    console.log("|===================================|");
+    console.log("|            MENU UTAMA             |");
+    console.log("|===================================|");
 
-    // if (pilihan == "ya" || pilihan == "y") {
-    //   console.clear();
-    //   displayCategoryMenu(); //jika ya kembalikan ke kategori menu
-    // } else if (pilihan == "tidak" || pilihan == "t") {
-    //   console.clear();
-    //   displayMenu();
-    // } else {
-    //   console.log("Pilihan tidak ditemukan");
-    //   tanyaPesanan(kategori);
-    // }
+    for (const menu of Object.keys(option)) {
+      console.log(`| ${menu} ${option[menu].padEnd(32)}|`);
+    }
+    console.log("|===================================|\n");
+
+    const val = await tanya("Silahkan pilih menu ");
+    const pilihan = parseInt(val.trim());
 
     switch (pilihan) {
-      case "ya":
-        console.clear();
-        displayCategoryMenu();
+      case 1:
+        await displayCategoryMenu();
         break;
-      case "y":
-        console.clear();
-        displayCategoryMenu();
+      case 2:
+        await checkKeranjang();
         break;
-      case "tidak":
-        console.clear();
-        displayMenu();
-      case "t":
-        console.clear();
-        displayMenu();
+      case 3:
+        await riwayatPesanan();
+        break;
+      case 4:
+        closeMenu();
+        break;
       default:
-        console.log("Pilihan tidak ditemukan");
-        tanyaPesanan(kategori);
-        break;
+        console.log("Pilihan anda tidak valid");
+        await tanya("Tekan Enter utk kembali ke Menu utama ");
     }
-  });
+  }
 };
 
-const handleMenu = () => {
-  displayMenu();
+const handleMenu = async () => {
+  try {
+    await displayMenu();
+  } catch (err) {
+    console.error("Terjadi kesalahan:", err);
+    rl.close();
+  }
 };
 
 handleMenu();
