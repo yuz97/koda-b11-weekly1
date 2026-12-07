@@ -28,20 +28,42 @@ const displayMenu = () => {
   console.log("|===================================|\n");
   rl.question("Silahkan pilih menu ", (val) => {
     const pilihan = parseInt(val.trim());
-    if (pilihan === 1) {
-      displayCategoryMenu();
-    } else if (pilihan === 2) {
-      checkKeranjang();
-    } else if (pilihan === 3) {
-      riwayatPesanan();
-    } else if (pilihan === 4) {
-      closeMenu();
-    } else {
-      console.log("Pilihan anda tidak valid");
-      rl.question("Tekan Enter utk kembali ke Menu utama ", () => {
-        console.clear();
-        displayMenu();
-      });
+    // if (pilihan === 1) {
+    //   displayCategoryMenu();
+    // } else if (pilihan === 2) {
+    //   checkKeranjang();
+    // } else if (pilihan === 3) {
+    //   riwayatPesanan();
+    // } else if (pilihan === 4) {
+    //   closeMenu();
+    // } else {
+    //   console.log("Pilihan anda tidak valid");
+    //   rl.question("Tekan Enter utk kembali ke Menu utama ", () => {
+    //     console.clear();
+    //     displayMenu();
+    //   });
+    // }
+
+    switch (pilihan) {
+      case 1:
+        displayCategoryMenu();
+        break;
+      case 2:
+        checkKeranjang();
+        break;
+      case 3:
+        riwayatPesanan();
+        break;
+      case 4:
+        closeMenu();
+        break;
+
+      default:
+        console.log("Pilihan anda tidak valid");
+        rl.question("Tekan Enter utk kembali ke Menu utama ", () => {
+          console.clear();
+          displayMenu();
+        });
     }
   });
 };
@@ -427,15 +449,36 @@ const tanyaPesanan = (kategori) => {
   rl.question("apakah anda ingin pilih menu lain ? (Ya/Tidak) ", (value) => {
     const pilihan = value.trim().toLocaleLowerCase();
 
-    if (pilihan == "ya" || pilihan == "y") {
-      console.clear();
-      displayCategoryMenu(); //jika ya kembalikan ke kategori menu
-    } else if (pilihan == "tidak" || pilihan == "t") {
-      console.clear();
-      displayMenu();
-    } else {
-      console.log("Pilihan tidak ditemukan");
-      tanyaPesanan(kategori);
+    // if (pilihan == "ya" || pilihan == "y") {
+    //   console.clear();
+    //   displayCategoryMenu(); //jika ya kembalikan ke kategori menu
+    // } else if (pilihan == "tidak" || pilihan == "t") {
+    //   console.clear();
+    //   displayMenu();
+    // } else {
+    //   console.log("Pilihan tidak ditemukan");
+    //   tanyaPesanan(kategori);
+    // }
+
+    switch (pilihan) {
+      case "ya":
+        console.clear();
+        displayCategoryMenu();
+        break;
+      case "y":
+        console.clear();
+        displayCategoryMenu();
+        break;
+      case "tidak":
+        console.clear();
+        displayMenu();
+      case "t":
+        console.clear();
+        displayMenu();
+      default:
+        console.log("Pilihan tidak ditemukan");
+        tanyaPesanan(kategori);
+        break;
     }
   });
 };
