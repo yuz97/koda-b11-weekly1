@@ -67,7 +67,7 @@ flowchart TD
     L --> E
 
     K --> M[Tampilkan Terima Kasih]
-    M --> N([End])
+    M --> N@{ shape : dbl-circ , label : "End" }
 ```
 
 ## Kategori Pemesanan
