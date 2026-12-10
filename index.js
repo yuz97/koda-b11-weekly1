@@ -244,18 +244,43 @@ const checkKeranjang = async () => {
   const opsi = await tanya("Apakah anda ingin checkout pesanan ? (Ya/Tidak) ");
   const pilihan = opsi.trim().toLowerCase();
 
+  // cara 1
   //jika checkout tambahkan tanggal transaksi
+  // if (pilihan === "ya" || pilihan === "y") {
+  //    history.push({
+  //     tanggal: new Date().toLocaleString("id-ID"),
+  //     items: [...cart],
+  //     totalHarga,
+  //   });
+
+  // cara 2
+  let listCart = [];
+  for (let j = 0; j < cart.length; j++) {
+    listCart.push({
+      nama: cart[j].nama,
+      harga: cart[j].harga,
+      quantity: cart[j].quantity,
+    });
+  }
+
+  // cara 3
+  // listCart = cart.map((item) => ({
+  //   nama: item.nama,
+  //   harga: item.harga,
+  //   quantity: item.quantity,
+  // }));
+
   if (pilihan === "ya" || pilihan === "y") {
     history.push({
       tanggal: new Date().toLocaleString("id-ID"),
-      items: [...cart],
+      items: listCart,
       totalHarga,
     });
-
-    //buat cart jadi kosong lagi
-    cart.length = 0;
-    console.log("Pesanan anda berhasil ditambahkan ke riwayat transaksi");
   }
+
+  //buat cart jadi kosong lagi
+  cart.length = 0;
+  console.log("Pesanan anda berhasil ditambahkan ke riwayat transaksi");
 
   await tanya("Tekan Enter utk kembali ke Menu utama ");
 };
